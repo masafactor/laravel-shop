@@ -43,9 +43,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+  Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
+
+// routes/web.php（authグループ内）
+Route::post('/cart/update/{product}', [CartController::class, 'updateQty'])
+    ->name('cart.updateQty');
+
     // カート/チェックアウト
     Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
-    Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
+    // Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
     Route::post('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
 });
@@ -70,6 +76,7 @@ Route::middleware('auth')->group(function () {
   Route::delete('/admin/products/{product}', [ProductController::class, 'destroy'])
     ->middleware('can:delete,product')->name('admin.products.destroy');
 });
+
 
 
 require __DIR__.'/auth.php';

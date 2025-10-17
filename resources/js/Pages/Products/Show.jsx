@@ -3,8 +3,10 @@ import { router, usePage } from '@inertiajs/react';
 export default function Show({ product }) {
   const { auth } = usePage().props;
 
-  const add = () => router.post(`/cart/add/${product.id}`, { quantity: 1 });
-
+  
+const add = () => {
+  router.post(`/cart/add/${product.id}`, { quantity: 1 });
+};
   return (
     <div className="max-w-3xl mx-auto p-6">
       {product.image_url && (
